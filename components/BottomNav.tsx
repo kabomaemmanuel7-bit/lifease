@@ -2,15 +2,15 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Search, ClipboardList, User } from "lucide-react";
+import { Home, Store, ClipboardList, User } from "lucide-react";
 import { MessagesIcon } from "@/components/MessagesIcon";
 import { supabase } from "@/lib/supabase";
 import { countUnread } from "@/lib/unread";
 
-const SHOWN = ["/", "/recherche", "/services", "/categories", "/travailleur/demandes", "/messages", "/compte"];
+const SHOWN = ["/", "/recherche", "/boutique", "/services", "/categories", "/travailleur/demandes", "/messages", "/compte"];
 const TABS = [
   { href: "/", label: "Accueil", Icon: Home, fill: true },
-  { href: "/recherche", label: "Recherche", Icon: Search, fill: false },
+  { href: "/boutique", label: "Boutique", Icon: Store, fill: false },
   { href: "/travailleur/demandes", label: "Demandes", Icon: ClipboardList, fill: false },
   { href: "/messages", label: "Messages", Icon: MessagesIcon, fill: true },
   { href: "/compte", label: "Compte", Icon: User, fill: true },
