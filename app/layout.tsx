@@ -4,6 +4,7 @@ import "./globals.css";
 import { RegisterSW } from "@/components/RegisterSW";
 import { BottomNav } from "@/components/BottomNav";
 import PaymentPrompt from "@/components/PaymentPrompt";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 import SplashScreen from "@/components/SplashScreen";
 
 const inter = Inter({
@@ -36,10 +37,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={inter.variable}>
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("lifease_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}` }} />
+      </head>
       <body>
         <SplashScreen />
         {children}
+        <ThemeSwitcher />
         <BottomNav />
         <PaymentPrompt />
         <RegisterSW />
